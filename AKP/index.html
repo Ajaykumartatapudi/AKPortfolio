@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akhil Jalla - Full Stack Developer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #00d4ff;
+            --secondary-color: #ff6b6b;
+            --accent-color: #4ecdc4;
+            --dark-bg: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --text-light: #e0e0e0;
+            --text-muted: #888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        .navbar-custom {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #333;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background: var(--primary-color);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23333" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.3));
+            }
+
+            to {
+                filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.6));
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .typing-effect {
+            border-right: 3px solid var(--primary-color);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                border-color: transparent;
+            }
+
+            51%,
+            100% {
+                border-color: var(--primary-color);
+            }
+        }
+
+        /* Buttons */
+        .btn-custom {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: 2px solid;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border-color: var(--primary-color);
+            color: #000;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--primary-color);
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Cards */
+        .card-custom {
+            background: var(--card-bg);
+            border: 1px solid #333;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-custom::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .card-custom:hover::before {
+            left: 100%;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        /* Sections */
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        /* Skills */
+        .skill-item {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Progress Bars */
+        .progress-custom {
+            height: 8px;
+            background: #333;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-custom {
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            height: 100%;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar-custom::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* Projects */
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            background: var(--card-bg);
+            border: 1px solid #333;
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.9), rgba(255, 107, 107, 0.9));
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: scale(1.05);
+        }
+
+        /* Contact Form */
+        .form-control-custom {
+            background: var(--card-bg);
+            border: 1px solid #333;
+            color: var(--text-light);
+            border-radius: 10px;
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control-custom:focus {
+            background: var(--card-bg);
+            border-color: var(--primary-color);
+            color: var(--text-light);
+            box-shadow: 0 0 0 0.2rem rgba(0, 212, 255, 0.25);
+        }
+
+        .form-control-custom::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        .footer-custom {
+            background: #000;
+            border-top: 1px solid #333;
+        }
+
+        /* Social Icons */
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--card-bg);
+            color: var(--text-light);
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid #333;
+        }
+
+        .social-icon:hover {
+            background: var(--primary-color);
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Akhil Jalla</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <!-- Hero Section -->
+    <section id="home" class="hero-section d-flex align-items-center justify-content-center text-center">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1 class="hero-title">Akhil Jalla</h1>
+                <p class="hero-subtitle">
+                    Full Stack Developer <span class="typing-effect">& UI/UX Designer</span>
+                </p>
+                <p class="lead mb-4">
+                    Crafting digital experiences with cutting-edge technology and creative design.
+                    Passionate about building applications that make a difference.
+                </p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="#projects" class="btn btn-custom btn-primary-custom">View My Work</a>
+                    <a href="#contact" class="btn btn-custom btn-outline-custom">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+   <!-- About Section -->
+<section id="about" class="section-padding">
+  <div class="container">
+    <h2 class="section-title fade-in">About Me</h2>
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-4">
+        <div class="text-center">
+          <i class="fas fa-user-graduate" style="font-size: 10rem; color: var(--primary-color); opacity: 0.8;"></i>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card-custom p-4">
+          <h3 class="mb-4" style="color: var(--primary-color);">Aspiring Front-End Developer | Passionate Learner</h3>
+          <p class="mb-3">
+            I'm a passionate and motivated fresher with a strong foundation in front-end development. 
+            I enjoy building visually appealing and user-friendly web interfaces using technologies 
+            like <strong>HTML, CSS, JavaScript, Bootstrap</strong>, and <strong>React</strong>.
+          </p>
+          <p class="mb-4">
+            I’m eager to start my career in web development, learn from real-world projects, 
+            and grow as a developer. My focus is on writing clean, efficient code and delivering 
+            responsive, performance-optimized designs.
+          </p>
+          <div class="row">
+            <div class="col-md-6">
+              <ul class="list-unstyled">
+                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Quick Learner</li>
+                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Problem Solver</li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <ul class="list-unstyled">
+                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Team Player</li>
+                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Creative Thinker</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-padding" style="background: #111;">
+        <div class="container">
+            <h2 class="section-title fade-in">Skills & Technologies</h2>
+
+            <!-- Technical Skills -->
+            <div class="row mb-5">
+                <div class="col-md-6 mb-4">
+                    <div class="card-custom p-4">
+                        <h4 class="mb-4" style="color: var(--primary-color);">FrontEnd Technologies</h4>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>HTML</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="progress-custom">
+                                <div class="progress-bar-custom" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>CSS</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="progress-custom">
+                                <div class="progress-bar-custom" style="width: 95%;"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>JavaScript</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-custom">
+                                <div class="progress-bar-custom" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card-custom p-4">
+                        <h4 class="mb-4" style="color: var(--primary-color);">Frameworks & Tools</h4>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>React</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="progress-custom">
+                                <div class="progress-bar-custom" style="width: 95%;"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Bootstrap</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="progress-custom">
+                                <div class="progress-bar-custom" style="width: 88%;"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Java</span>
+                                <span>93%</span>
+                            </div>
+                            <div class="progress-custom">
+                                <div class="progress-bar-custom" style="width: 95%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Icons -->
+            <div class="row">
+                <div class="col-md-2 col-sm-4 col-6 mb-4">
+                    <div class="skill-item">
+                        <i class="fab fa-react skill-icon"></i>
+                        <h6>React</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6 mb-4">
+                    <div class="skill-item">
+                        <i class="fab fa-js-square skill-icon"></i>
+                        <h6>JavaScript</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6 mb-4">
+                    <div class="skill-item">
+                        <i class="fa-brands fa-java skill-icon"></i>
+                        <h6>Java</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6 mb-4">
+                    <div class="skill-item">
+                        <i class="fab fa-node-js skill-icon"></i>
+                        <h6>Node.js</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6 mb-4">
+                    <div class="skill-item">
+                        <i class="fab fa-git-alt skill-icon"></i>
+                        <h6>Git</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6 mb-4">
+                    <div class="skill-item">
+                        <i class="fa-brands fa-figma skill-icon"></i>
+                        <h6>Figma</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section-padding">
+        <div class="row">
+
+            <!-- E-Commerce Project -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card-custom project-card">
+                    <div class="card-body p-4">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-shopping-cart" style="font-size: 4rem; color: var(--primary-color);"></i>
+                        </div>
+                        <h5 class="card-title">E-Commerce Website</h5>
+                        <p class="card-text">
+                            A responsive e-commerce web app built using React and Bootstrap.
+                            Includes product listings, a shopping cart, and a checkout UI powered by the Fake Store API.
+                        </p>
+                        <div class="mb-3">
+                            <span class="badge bg-primary me-1">React</span>
+                            <span class="badge bg-info me-1">Bootstrap</span>
+                            <span class="badge bg-warning me-1">API</span>
+                        </div>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="#" class="btn btn-light me-2">Live Demo</a>
+                        <a href="#" class="btn btn-outline-light">GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AgriAdvisor Project -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card-custom project-card">
+                    <div class="card-body p-4">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-leaf" style="font-size: 4rem; color: #4caf50;"></i>
+                        </div>
+                        <h5 class="card-title">AgriAdvisor</h5>
+                        <p class="card-text">
+                            A web app built using HTML, CSS, and JavaScript that helps farmers get
+                            crop recommendations and weather insights. Uses OpenWeather API to fetch live data.
+                        </p>
+                        <div class="mb-3">
+                            <span class="badge bg-success me-1">HTML</span>
+                            <span class="badge bg-primary me-1">CSS</span>
+                            <span class="badge bg-warning me-1">JavaScript</span>
+                        </div>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="#" class="btn btn-light me-2">Live Demo</a>
+                        <a href="#" class="btn btn-outline-light">GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Project -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card-custom project-card">
+                    <div class="card-body p-4">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-user-circle" style="font-size: 4rem; color: var(--accent-color);"></i>
+                        </div>
+                        <h5 class="card-title">Personal Portfolio</h5>
+                        <p class="card-text">
+                            A responsive personal portfolio website designed to showcase skills, projects, and contact
+                            information.
+                            Built using HTML, CSS, Bootstrap, and JavaScript with smooth animations.
+                        </p>
+                        <div class="mb-3">
+                            <span class="badge bg-info me-1">HTML</span>
+                            <span class="badge bg-primary me-1">CSS</span>
+                            <span class="badge bg-success me-1">Bootstrap</span>
+                        </div>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="#" class="btn btn-light me-2">Live Demo</a>
+                        <a href="#" class="btn btn-outline-light">GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding" style="background: #111;">
+        <div class="container">
+            <h2 class="section-title fade-in">Get In Touch</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card-custom p-4">
+                        <h4 class="mb-4" style="color: var(--primary-color);">Let's Connect</h4>
+                        <div class="mb-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-envelope me-3"
+                                    style="color: var(--primary-color); font-size: 1.5rem;"></i>
+                                <div>
+                                    <h6 class="mb-0">Email</h6>
+                                    <p class="mb-0 text-success">jallaakhil007@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-phone me-3"
+                                    style="color: var(--primary-color); font-size: 1.5rem;"></i>
+                                <div>
+                                    <h6 class="mb-0">Phone</h6>
+                                    <p class="mb-0 text-success">+91 6303304725</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-map-marker-alt me-3"
+                                    style="color: var(--primary-color); font-size: 1.5rem;"></i>
+                                <div>
+                                    <h6 class="mb-0">Location</h6>
+                                    <p class="mb-0 text-success">Kakinada, AP</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h6 class="mb-3">Follow Me</h6>
+                            <div class="d-flex gap-3">
+                                <a href="#" class="social-icon">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="social-icon">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="#" class="social-icon">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="social-icon">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card-custom p-4">
+                        <form>
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" class="form-control form-control-custom" id="name"
+                                    placeholder="Your Name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control form-control-custom" id="email"
+                                    placeholder="your.email@example.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" class="form-control form-control-custom" id="subject"
+                                    placeholder="Project Discussion" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control form-control-custom" id="message" rows="5"
+                                    placeholder="Tell me about your project..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-custom btn-primary-custom w-100">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-custom py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 text-muted">© 2024 Alex Johnson. Built with HTML, CSS & Bootstrap</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0 text-muted">Made with <i class="fas fa-heart"
+                            style="color: var(--secondary-color);"></i> and lots of ☕</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'98e4a651867f58e7',t:'MTc2MDQxOTQ1OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+
+</html>
